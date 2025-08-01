@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NATUVILE - Aguardem...</title>
+  <link rel="icon" type="image/png" href="logo-natuvile.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #4CAF50, #81C784);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    img.logo {
+      width: 150px;
+      height: auto;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .countdown {
+      font-size: 1.8rem;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .whatsapp {
+      margin-top: 30px;
+      font-size: 1.1rem;
+    }
+
+    .whatsapp a {
+      color: #fff;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <img src="logo-natuvile.png" alt="Logo Natuvile" class="logo">
+  <h1>Natuvile está em transformação!</h1>
+  <p>Estamos passando por uma <span class="highlight">reformulação e modernização</span> completa. 
+     Voltamos no dia <span class="highlight">11 de agosto</span> com <span class="highlight">novidades incríveis</span>, 
+     <span class="highlight">frete grátis</span> e <span class="highlight">preços promocionais</span> durante todo o mês!</p>
+
+  <div class="countdown" id="countdown"></div>
+
+  <p class="whatsapp">Estaremos disponíveis através do WhatsApp <a href="https://wa.me/5562985738474" target="_blank">62 98573-8474</a> caso necessitem entrar em contato durante esse período.</p>
+
+  <script>
+    function updateCountdown() {
+      const targetDate = new Date("2025-08-11T00:00:00-03:00").getTime();
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("countdown").innerHTML = "Estamos de volta! Aproveite!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        `Faltam ${days}d ${hours}h ${minutes}m ${seconds}s para o nosso retorno!`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
